@@ -11,8 +11,14 @@
 <link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Tapado">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap">
+<link rel="preload" as="image" href="marca.webp">
 <style>
+@font-face{font-family:"Big Shoulders Display";font-weight:800 900;font-display:swap;src:url(titulo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(texto-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Barlow;font-weight:600 700;font-display:swap;src:url(texto-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Big Shoulders Display";font-weight:800 900;font-display:swap;src:url(titulo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(texto-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:Barlow;font-weight:600 700;font-display:swap;src:url(texto-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
 :root{color-scheme:dark;--ink:#f6fff4;--dim:#c2d6c6;--glass:#07180fe0;--line:#ffffff2e;--sun:#ffd21f;--hit:#189a4c;--near:#ffc21a;--miss:#3b4a42;--head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:#04100a;color:var(--ink);font:500 16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
@@ -32,10 +38,25 @@ main,header{max-width:1120px;margin:auto;padding-inline:max(16px,env(safe-area-i
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="pre telon">
+<style>
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:34px;cursor:pointer;overflow:hidden}
+#splash .bk{position:absolute;inset:0;background:#030b07;animation:luz 1.5s .15s both}
+#splash .bk::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 34% at 50% 46%,#ffc40040,#0000),linear-gradient(#0003,#0008)}
+@keyframes luz{0%,14%{background-color:#030b07}16%{background-color:#030b0788}20%{background-color:#030b07f2}30%{background-color:#030b0780}35%{background-color:#030b07c0}100%{background-color:#030b0740}}
+#sl{position:relative;width:min(84vw,560px);aspect-ratio:1200/331;transform-origin:0 0;animation:cae .75s .3s cubic-bezier(.2,1.35,.4,1) both}
+#sl img{display:block;width:100%}
+@keyframes cae{0%{transform:perspective(900px) translate3d(0,-26px,420px) rotateX(38deg);opacity:0}45%{opacity:1}100%{transform:none}}
+#sl::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 42%,#fffc 50%,#fff0 58%) 130% 0/300% 100% no-repeat;-webkit-mask:url(marca.webp) 0 0/100% 100%;mask:url(marca.webp) 0 0/100% 100%;mix-blend-mode:overlay;animation:brillo .9s 1.05s ease-in-out both}
+@keyframes brillo{to{background-position:-30% 0}}
+#sb{position:relative;width:150px;height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden}#sb i{display:block;height:100%;width:100%;background:var(--sun);transform:scaleX(.06);transform-origin:0 0;transition:transform .45s}
+#splash.fin{pointer-events:none}#splash.fin .bk,#splash.fin #sb{animation:none;opacity:0;transition:opacity .5s}#splash.fin .bk{background-color:#030b0740}#splash.fin #sl{animation:none;transition:transform .55s cubic-bezier(.5,0,.15,1)}
+.pre #logo{visibility:hidden}main,header{transition:opacity .5s .1s}.telon main,.telon header{opacity:0}
+</style>
+<div id="splash" role="status" aria-label="Cargando El Tapado"><div class="bk"></div><div id="sl"><img src="marca.webp" alt=""></div><div id="sb"><i id="sp"></i></div></div>
 <style>
 header{display:flex;align-items:center;gap:12px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:4px}
-h1{font-size:40px;text-shadow:0 2px 0 #0009,0 0 24px #000;margin-right:auto}
+h1{margin-right:auto;line-height:0;flex:none}#logo{width:clamp(150px,44vw,196px);height:auto;aspect-ratio:1200/331}
 #streak{font-weight:700;background:var(--glass);border-radius:99px;padding:6px 14px}
 #snd{padding:0;width:44px;min-height:44px;border-radius:50%;flex:none}#snd svg{width:22px}
 nav{position:relative;display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:4px}
@@ -46,7 +67,7 @@ nav button{position:relative;z-index:1;transition:color .25s}nav button[aria-cur
 #pill.on{transition:transform .42s cubic-bezier(.34,1.3,.5,1),width .42s cubic-bezier(.34,1.3,.5,1)}
 @media(max-width:760px){nav{position:fixed;z-index:20;left:0;right:0;bottom:0;border-radius:20px 20px 0 0;border-width:1px 0 0;background:#06150df7;padding:8px 10px max(8px,env(safe-area-inset-bottom));justify-content:space-around}nav button{flex:1;flex-direction:column;gap:2px;font-size:13px;min-height:52px;padding:4px}main{padding-bottom:110px!important}}
 </style>
-<header><h1>El Tapado</h1><span id="streak" hidden></span>
+<header><h1><img id="logo" src="marca.webp" alt="El Tapado"></h1><span id="streak" hidden></span>
 <nav aria-label="Secciones"><i id="pill" aria-hidden="true"></i>
 <button id="n-hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4.5 3.3-1.7 5.2H9.200l-1.700-5.200zM12 3v4M16.500 10.300l4-1.300M14.800 15.500l2.500 3.500M9.200 15.500l-2.500 3.500M7.500 10.300l-4-1.300"/></svg>Hoy</button>
 <button id="n-libre"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16zM8 13h8M6.500 16h11"/></svg>Práctica</button>
@@ -160,6 +181,12 @@ function compare(a,t){const near=(x,y)=>x===y?'hit':Math.abs(x-y)<=3?'near':'',a
  return[[a.c,a.c===t.c?'hit':cont(a.c)===cont(t.c)?'near':''],[a.y+arr(a.y,t.y),near(a.y,t.y)],[a.d+arr(a.d,t.d),near(a.d,t.d)],[com?'Sí':'No',com?'hit':'']]}
 const mark={hit:'✓',near:'≈','':'✗'},word={hit:'acierto',near:'cerca','':'no'};
 
+/* ---- pantalla de carga: la barra avanza con lo que de verdad se ha cargado ---- */
+const t0=performance.now();let step=0,gone=0;const adv=()=>$('sp').style.transform=`scaleX(${Math.min(1,.06+ ++step*.235)})`;
+function unveil(now){if(gone)return;gone=1;document.body.classList.remove('telon');const e=$('splash');const end=()=>{document.body.classList.remove('pre');e.remove()};if(now||calm)return end();
+ const a=$('sl').getBoundingClientRect(),b=$('logo').getBoundingClientRect();e.classList.add('fin');$('sl').style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;setTimeout(end,570)}
+const ready=()=>setTimeout(()=>unveil(),Math.max(0,(calm?900:2150)-(performance.now()-t0)));$('splash').onclick=()=>{if(ok)unveil()};
+
 /* ---- cartas ---- */
 const IMG={},tinted={},HEAD='"Big Shoulders Display","Arial Narrow",Impact,sans-serif';
 const load=n=>IMG[n]||=fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.blob()}).then(b=>createImageBitmap(b));
@@ -257,7 +284,7 @@ $('vclose').onclick=()=>$('view').close();$('vshare').onclick=()=>{$('view').clo
 const sq={hit:'🟩',near:'🟨','':'⬛'},col={hit:'#189a4c',near:'#ffc21a','':'#3b4a42'};let sh=null,blob=null,dl=null;const own=!window.claude&&window.top===window.self;
 window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
 async function story(s){await Promise.all(['900 80px "Big Shoulders Display"','700 40px Barlow'].map(f=>document.fonts.load(f).catch(()=>{})));const W=1080,H=1920,c=cv(W,H),x=c.getContext('2d'),b=await load('estadio-movil.webp');x.drawImage(b,0,0,W,H);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0006');g.addColorStop(.35,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=30;x.font=`900 150px ${HEAD}`;x.fillText('El Tapado',W/2,235);x.font='700 46px Barlow,Arial';x.fillText(s.d?`Reto n.º ${s.d}`:'Mi carta',W/2,305);x.shadowBlur=0;
+ x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=30;const lg=await load('marca.webp');x.shadowBlur=0;x.drawImage(lg,W/2-340,70,680,680*lg.height/lg.width);x.shadowBlur=30;x.font='700 46px Barlow,Arial';x.fillText(s.d?`Reto n.º ${s.d}`:'Mi carta',W/2,312);x.shadowBlur=0;
  const k=await flat(760,s.p,s.gold&&!s.hide,s.hide);x.save();x.translate(W/2,885);x.rotate(-.035);x.shadowColor=s.gold?'#ffc400':'#000';x.shadowBlur=s.gold?90:70;x.shadowOffsetY=s.gold?0:30;x.drawImage(k,-380,-532);x.restore();
  let y=1520;if(s.g){const n=s.g.length,z=n>4?46:54;s.g.forEach((q,r)=>compare(IX[q],s.p).forEach(([,e],i)=>{x.fillStyle=col[e];x.beginPath();x.roundRect(W/2-2*(z*1.900+10)+i*(z*1.900+10)+5,y+r*(z+10)-30,z*1.900,z,10);x.fill()}));y+=n*(z+10)+50}else y+=60;
  x.fillStyle='#ffd21f';const E=s.g?(won(s.g,s.p.n)?`Lo he sacado en ${s.g.length}. ¿Y tú?`:'Se me ha escapado. ¿Y tú?'):'¿La tienes en tu álbum?';fit(x,E,920,92);x.fillText(E,W/2,Math.min(y+20,1875));return new Promise(r=>c.toBlob(r,'image/png'))}
@@ -297,11 +324,13 @@ $('del').onclick=()=>{if(!arm){arm=1;$('del').textContent='¿Seguro? Pulsa otra 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ok&&!busy&&day!==today()){day=today();draw()}});
 
 const F=['q','paste','lname','lbet'],hot=window.claude?.hot;let kept=null;hot?.snapshot(()=>({view,free,f:F.map(i=>$(i).value)}));
-async function boot(){$('ttl').textContent='Cargando…';$('sub').textContent='';try{const r=await fetch('jugadores.json');if(!r.ok)throw Error(r.status);const L=await r.json();const seen=new Set();for(const p of L){const e=faults(p);if(p&&seen.has(p.n))e.push('repetido');if(p)seen.add(p.n);if(e.length){p.bad=1;console.error('Ficha con fallos:',p.n,e.join(', '))}}P=L;const good=P.filter(p=>!p.bad);if(!good.length)throw Error('vacío');IX=Object.fromEntries(good.map(p=>[p.n,p]))}
- catch(e){$('ttl').textContent='No cargan los jugadores';$('sub').innerHTML='<button id="retry">Reintentar</button>';$('retry').onclick=boot;return}
+async function boot(){$('ttl').textContent='Cargando…';$('sub').textContent='';try{const r=await fetch('jugadores.json');if(!r.ok)throw Error(r.status);const L=await r.json();adv();const seen=new Set();for(const p of L){const e=faults(p);if(p&&seen.has(p.n))e.push('repetido');if(p)seen.add(p.n);if(e.length){p.bad=1;console.error('Ficha con fallos:',p.n,e.join(', '))}}P=L;const good=P.filter(p=>!p.bad);if(!good.length)throw Error('vacío');IX=Object.fromEntries(good.map(p=>[p.n,p]))}
+ catch(e){$('ttl').textContent='No cargan los jugadores';$('sub').innerHTML='<button id="retry">Reintentar</button>';$('retry').onclick=boot;unveil();return}
  // partidas de la versión anterior: guardaban números de orden
  for(const d in S.games)S.games[d]=S.games[d].map(x=>typeof x==='number'?OLD[x]:x).filter(n=>IX[n]);for(const d in S.games)win(+d);ok=true;save();
- if(kept?.view){view=kept.view;free=kept.free&&IX[kept.free.t]?kept.free:null;F.forEach((i,k)=>$(i).value=kept.f?.[k]||'')}if(view==='libre'&&!free)newFree();draw();document.fonts.ready.then(()=>{shown='';draw()})}
+ if(kept?.view){view=kept.view;free=kept.free&&IX[kept.free.t]?kept.free:null;F.forEach((i,k)=>$(i).value=kept.f?.[k]||'')}if(view==='libre'&&!free)newFree();draw();if(kept?.view)unveil(1);
+ // letras y figura listas antes de levantar el telón, con un tope por si la red va lenta
+ const p=IX[G().t],one=q=>q.catch(()=>{}).then(adv);await Promise.race([Promise.all([one(document.fonts.load(`900 40px ${HEAD}`)),one(document.fonts.load('700 20px Barlow')),one(shade(p))]),wait(6000)]);shown='';draw();adv();ready()}
 const start=d=>{kept=d;boot()};if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
