@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Tapado</title>
+<meta name="claude:search" content="Juego diario de fútbol en español, parecido a Wordle: adivina al futbolista retirado del día en cinco intentos. Una carta de colección en 3D con brillo holográfico gira al final y va a tu álbum. Tiene práctica libre, ligas entre amigos con tabla semanal e imagen de la carta para compartir. Aspecto de estadio de noche, con pestañas de app.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04100a">
+<meta name="description" content="Adivina al futbolista del día en cinco intentos y colecciona su carta.">
+<link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Tapado">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f6fff4;--dim:#c2d6c6;--glass:#07180fe0;--line:#ffffff2e;--sun:#ffd21f;--hit:#189a4c;--near:#ffc21a;--miss:#3b4a42;--head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#04100a;color:var(--ink);font:500 16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(estadio.webp) 50% 40%/cover}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0000 30%,#03100ab3 75%);transition:background-color .5s}
+@media(max-aspect-ratio:1/1){body::before{background-image:url(estadio-movil.webp);background-position:50% 0}}
+h1,h2,h3,.num{font-family:var(--head);font-weight:900;line-height:1;margin:0}h2{font-size:38px}h3{font-size:27px}p{margin:0}
+button,input,textarea,.btn{font:inherit;color:inherit;border-radius:12px;min-height:48px}
+button,.btn{cursor:pointer;font-weight:700;border:0;padding:10px 20px;background:linear-gradient(#ffe25a,#f5b800);color:#1c1500;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #9a6b00,0 8px 18px #0007;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .08s}
+button:active,.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff9,0 1px 0 #9a6b00}
+.alt{background:linear-gradient(#ffffff2b,#ffffff14);color:var(--ink);box-shadow:inset 0 1px 0 #fff5,0 4px 0 #0008}
+input,textarea{width:100%;border:1px solid var(--line);background:#020b07cc;padding:10px 14px;box-shadow:inset 0 3px 8px #000a}::placeholder{color:#a9bfae;opacity:1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}[hidden]{display:none!important}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:inset 0 1px 0 #ffffff30,0 18px 40px #0008}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row input{flex:1 1 150px}.stackv>*+*{margin-top:12px}
+main,header{max-width:1120px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:4px}
+h1{font-size:40px;text-shadow:0 2px 0 #0009,0 0 24px #000;margin-right:auto}
+#streak{font-weight:700;background:var(--glass);border-radius:99px;padding:6px 14px}
+#snd{padding:0;width:44px;min-height:44px;border-radius:50%;flex:none}#snd svg{width:22px}
+nav{display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:4px}
+nav button{background:none;box-shadow:none;color:var(--dim);min-height:44px;padding:6px 14px;gap:8px}nav button:active{transform:none;box-shadow:none}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+nav button[aria-current=true]{background:var(--sun);color:#1c1500}
+@media(max-width:760px){nav{position:fixed;z-index:20;left:0;right:0;bottom:0;border-radius:20px 20px 0 0;border-width:1px 0 0;background:#06150df7;padding:8px 10px max(8px,env(safe-area-inset-bottom));justify-content:space-around}nav button{flex:1;flex-direction:column;gap:2px;font-size:13px;min-height:52px;padding:4px}main{padding-bottom:110px!important}}
+</style>
+<header><h1>El Tapado</h1><span id="streak" hidden></span>
+<nav aria-label="Secciones">
+<button id="n-hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 4.5 3.3-1.7 5.2H9.200l-1.700-5.200zM12 3v4M16.500 10.300l4-1.300M14.800 15.500l2.500 3.500M9.200 15.500l-2.500 3.500M7.500 10.300l-4-1.300"/></svg>Hoy</button>
+<button id="n-libre"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16zM8 13h8M6.500 16h11"/></svg>Práctica</button>
+<button id="n-album"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Álbum</button>
+<button id="n-liga"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 21h8M9.500 18h5"/></svg>Ligas</button></nav>
+<button id="snd" class="alt" aria-pressed="true" aria-label="Sonido"></button></header>
+
+<style>
+main{padding-block:10px 60px}
+#game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 44px;align-items:start}
+.stage{display:grid;place-items:center;perspective:1100px;padding:16px 0 30px;touch-action:pan-y;position:relative}
+.stage::after{content:"";position:absolute;bottom:4px;width:260px;height:34px;border-radius:50%;background:radial-gradient(#000c,#0000 70%);z-index:-1}
+.card{--rx:0;--ry:0;width:min(100%,330px);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg));cursor:grab;user-select:none;-webkit-user-select:none}
+.face{position:absolute;inset:0;border-radius:6.5%/4.7%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px #fff3,0 20px 40px #000a;isolation:isolate}
+.face.back{transform:rotateY(180deg)}
+.face canvas{position:absolute;inset:0;width:100%;height:100%}
+.face .fig{transform:translate(calc(var(--ry)*.42px),calc(var(--rx)*-.42px)) scale(1.02)}
+.holo,.glare{position:absolute;inset:0;pointer-events:none}
+.holo{opacity:.0;mix-blend-mode:color-dodge;background:repeating-linear-gradient(115deg,#ff2d7a 0 5%,#ffe04a 9%,#3dffa0 14%,#35c8ff 19%,#a46bff 24%,#ff2d7a 28%);background-size:260% 260%;background-position:calc(50% + var(--ry)*3.200%) calc(50% + var(--rx)*3.200%)}
+.back .holo{opacity:.16}.gold .back .holo{opacity:.42}
+.glare{background:linear-gradient(115deg,#fff0 40%,#fff8 49%,#ffffff14 53%,#fff0 62%);background-size:260% 100%;background-position:calc(50% - var(--ry)*3.400%) 0}
+.gold .back{box-shadow:0 0 0 1px #ffe58a,0 0 50px #ffc400a0,0 20px 40px #000a}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#clues{display:flex;flex-wrap:wrap;gap:8px}#clues span{background:var(--sun);color:#1c1500;font-weight:700;border-radius:10px;padding:6px 14px}#clues .q,.path .q{background:#0006;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
+.path{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.path li{background:#fff;color:#0c1c13;border-radius:8px;padding:4px 11px;font-weight:700}
+#find{position:relative}#q{min-height:56px;font-size:18px;border-color:#ffd21f99}
+#opts{position:absolute;z-index:9;top:100%;left:0;right:0;background:#0a2014;border:1px solid var(--line);border-radius:14px;margin-top:6px;overflow:hidden;box-shadow:0 18px 40px #000c}
+#opts button{display:block;width:100%;text-align:left;background:none;color:inherit;box-shadow:none;border-radius:0;font-weight:600}#opts button:hover,#opts .on{background:var(--sun)!important;color:#1c1500!important}
+.g>b{display:block;margin:12px 0 5px;font-size:17px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;perspective:700px}
+.cells div{border-radius:10px;padding:7px 3px;text-align:center;font:700 15px/1.15 Barlow,Arial,sans-serif;min-height:56px;display:grid;align-content:center;background:linear-gradient(#4a5b52,#303d36);box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #1a231e}
+.cells .hit{background:linear-gradient(#1fa556,#0d7236);box-shadow:inset 0 2px 0 #ffffff66,0 4px 0 #064a21}.cells .near{background:linear-gradient(#ffd95a,#f2ae00);color:#1c1500;box-shadow:inset 0 2px 0 #fffb,0 4px 0 #946700}
+.cells.head{margin-top:14px}.cells.head div{min-height:0;background:none;box-shadow:none;padding:0;color:var(--dim);font-size:14px}
+.cells.empty div{background:#0005;box-shadow:inset 0 0 0 1px var(--line)}
+.new .cells div{animation:tile .5s both;animation-delay:calc(var(--i)*.16s)}@keyframes tile{from{transform:rotateX(-95deg);opacity:0}60%{transform:rotateX(14deg);opacity:1}}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}summary{cursor:pointer;font-weight:700;padding:10px 0}details p+p{margin-top:10px}
+i.k{font-style:normal;font-weight:700;border-radius:6px;padding:1px 9px;background:var(--hit)}i.k.n{background:var(--near);color:#1c1500}
+@media(max-width:760px){#game{grid-template-columns:1fr;gap:6px}#game .card{width:min(56vw,226px)}#game .stage{padding:4px 0 20px}.glass{padding:16px}}
+</style>
+<main>
+<section id="game">
+<div class="glass row" id="inst" hidden style="grid-column:1/-1;justify-content:space-between"><p id="itxt" style="flex:1 1 220px"></p><button id="ibtn">Instalar</button><button id="ino" class="alt">Ahora no</button></div>
+
+<div class="stage" id="stage"><div class="card" id="card"><div class="face front"><canvas class="bg"></canvas><canvas class="fig"></canvas><canvas class="top"></canvas><div class="glare"></div></div><div class="face back"><canvas class="bg"></canvas><div class="holo"></div><canvas class="fig"></canvas><canvas class="top"></canvas><div class="glare"></div></div></div></div>
+<div class="glass stackv">
+<div class="row" style="justify-content:space-between"><h2 id="ttl">Cargando…</h2><p id="sub" role="status"></p></div>
+<div id="end" class="stackv" hidden><h3 id="etxt"></h3><p id="einfo"></p><div class="row"><button id="sharecard">Compartir carta</button><button id="again" class="alt">Otro futbolista</button></div>
+<div id="tolig"><label for="me">Tu nombre en la liga</label><div class="row" style="margin-top:4px"><input id="me" maxlength="18" placeholder="Ej. Dani"><button id="copy" class="alt">Copiar resultado</button></div><p id="cmsg" role="status"></p><textarea id="ctext" aria-label="Texto del resultado" rows="4" readonly hidden></textarea></div></div>
+<div id="clues"></div><ul class="path" id="path" aria-label="Clubes de su carrera"></ul>
+<div id="find" hidden><input id="q" autocomplete="off" aria-label="Escribe un futbolista" placeholder="Escribe un futbolista" aria-controls="opts"><div id="opts" hidden></div></div>
+<div><div class="cells head" aria-hidden="true"><div>País</div><div>Nacido</div><div>Dorsal</div><div>Club</div></div><div id="rows" aria-live="polite"></div></div>
+<details><summary>Cómo se juega</summary><p>Empiezas sabiendo su posición y cuántos clubes principales tuvo. Cada fallo destapa un club, en orden. Tras el segundo fallo sale la década en que nació.</p><p><i class="k">✓ Verde</i> Coincide. En Club, los dos pasaron por algún mismo equipo.</p><p><i class="k n">≈ Amarillo</i> Cerca: mismo continente, o como mucho 3 de diferencia en año o dorsal. La flecha dice si buscas más o menos.</p><p>El país y el dorsal son los de su último Mundial. Solo salen futbolistas retirados que fueron a alguno.</p><p style="font-size:14px;color:var(--dim)">Datos adaptados de <a style="color:inherit" href="https://www.github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a>, © 2023 Joshua C. Fjelstul, Ph.D. (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC-BY-SA 4.0</a>). Clubes: Transfermarkt y Wikipedia.</p></details>
+</div></section>
+
+<style>
+#album,#liga{display:grid;gap:18px}.bar{height:16px;border-radius:8px;background:#0008;overflow:hidden;margin-block:12px;box-shadow:inset 0 2px 5px #000}.bar i{display:block;height:100%;background:linear-gradient(#ffe25a,#f0ac00);border-radius:8px}
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.st>*{aspect-ratio:5/7;border-radius:8px;padding:0;min-height:0;overflow:hidden}.st button{background:none;box-shadow:0 6px 14px #000a}.st canvas{width:100%;height:100%;display:block}
+.st div{background:linear-gradient(160deg,#ffffff1c,#0005);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font:900 34px var(--head);color:#ffffff59}
+</style>
+<section id="album" hidden><div class="glass"><h2 id="acount" style="font-size:32px"></h2><div class="bar"><i id="abar"></i></div><p>Ganas una carta cada vez que aciertas el reto del día. Si lo sacas en uno o dos intentos, es dorada. La práctica no cuenta.</p></div><div id="pages" style="display:grid;gap:18px"></div></section>
+
+<style>
+#tabs [aria-pressed=true]{background:#fff;color:#0c1c13}
+.pos{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;margin-top:8px;background:#ffffff12;box-shadow:inset 0 1px 0 #fff3}
+.pos.first{background:linear-gradient(#ffe25a,#f0ac00);color:#1c1500}.pos .num{font-size:34px}.pos b{overflow-wrap:anywhere;font-size:18px}
+.days{display:flex;gap:4px;margin-top:4px}.days span{width:27px;height:27px;border-radius:7px;background:#0007;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}.days .p{background:#0b6b32}.days .z{background:#8e2b20}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+</style>
+<section id="liga" hidden>
+<div class="glass"><h2>Ligas</h2><p style="margin-top:8px">Acertar a la primera suma 5 puntos; a la quinta, 1. La semana va de lunes a domingo.</p><div id="tabs" class="row" style="margin-top:12px"></div><div id="table" style="margin-top:16px"></div></div>
+<div class="two"><div id="addbox" class="glass stackv"><h3>Añadir resultados</h3><p>Copia los mensajes de tus colegas en WhatsApp y pégalos aquí, todos juntos si quieres.</p><textarea id="paste" rows="4" aria-label="Resultados de tus colegas"></textarea><div class="row"><button id="add">Añadir a la liga</button><button id="del" class="alt">Borrar liga</button></div><p id="amsg" role="status"></p></div>
+<div class="glass stackv"><h3>Crear una liga</h3><label for="lname">Nombre</label><input id="lname" maxlength="30" placeholder="Los del jueves"><label for="lbet" style="display:block">¿Qué paga el último?</label><input id="lbet" maxlength="40" placeholder="Las cervezas"><button id="mk">Crear liga</button></div></div>
+<p style="text-shadow:0 1px 4px #000">Las ligas se guardan en este navegador. Cada colega que quiera ver la tabla pega los resultados en el suyo.</p>
+</section></main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:24px;background:#07180f;color:var(--ink);padding:18px;width:min(94vw,440px);max-height:94dvh;overflow:auto;box-shadow:0 30px 80px #000}dialog::backdrop{background:#020806d9}
+#prev{display:block;height:min(46dvh,430px);margin:auto;border-radius:14px;box-shadow:0 12px 30px #000}#dlg .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}#wa{background:linear-gradient(#35d871,#17a34a);color:#04200e;box-shadow:inset 0 2px 0 #fff8,0 4px 0 #0a5c28}
+#dlg .row #hide{flex:none;padding:0;width:22px;min-height:22px;height:22px;accent-color:var(--sun);box-shadow:none}
+</style>
+<dialog id="view" aria-label="Carta"><div class="stage" id="vstage"><div class="card" id="vcard"><div class="face front"></div><div class="face back"><canvas class="bg"></canvas><div class="holo"></div><canvas class="fig"></canvas><canvas class="top"></canvas><div class="glare"></div></div></div></div><div class="row" style="justify-content:center"><button id="vshare">Compartir carta</button><button id="vclose" class="alt">Cerrar</button></div></dialog>
+<dialog id="dlg" aria-label="Compartir carta"><div class="stackv"><img id="prev" alt="Imagen de tu carta para compartir"><label class="row" style="justify-content:center"><input type="checkbox" id="hide"> Ocultar quién es</label><div class="btns"><button id="native">Compartir en…</button><button id="save">Guardar imagen</button><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp, solo texto</a><button id="dclose" class="alt">Cerrar</button></div><p id="smsg" role="status"></p></div></dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const OLD=["Iker Casillas","Xavi Hernández","Andrés Iniesta","Carles Puyol","Raúl González","Fernando Torres","David Villa","Xabi Alonso","Cesc Fàbregas","David Silva","Gerard Piqué","Joaquín Sánchez","Guti","Fernando Hierro","Fernando Morientes","Zinedine Zidane","Thierry Henry","Claude Makélélé","Patrick Vieira","Franck Ribéry","Ronaldo Nazário","Ronaldinho","Roberto Carlos","Kaká","Cafú","Rivaldo","Romário","Juan Román Riquelme","Gabriel Batistuta","Sergio Agüero","Carlos Tévez","Javier Zanetti","Diego Simeone","Diego Maradona","David Beckham","Steven Gerrard","Frank Lampard","Wayne Rooney","John Terry","Alan Shearer","Gianluigi Buffon","Andrea Pirlo","Francesco Totti","Paolo Maldini","Alessandro Del Piero","Fabio Cannavaro","Gennaro Gattuso","Luís Figo","Deco","Toni Kroos","Miroslav Klose","Philipp Lahm","Bastian Schweinsteiger","Mesut Özil","Oliver Kahn","Arjen Robben","Wesley Sneijder","Robin van Persie","Johan Cruyff","Ruud van Nistelrooy","Clarence Seedorf","Samuel Eto'o","Didier Drogba","Yaya Touré","Zlatan Ibrahimović","Henrik Larsson","Petr Čech","Pavel Nedvěd","Andriy Shevchenko","Diego Forlán","Gareth Bale","Hristo Stoichkov","Gheorghe Hagi","Hugo Sánchez","Rafa Márquez","Park Ji-sung","Eden Hazard","Vincent Kompany","Nemanja Vidić","Peter Schmeichel"];
+const CONT={Brasil:'S',Argentina:'S',Uruguay:'S',Colombia:'S',Paraguay:'S',Chile:'S',Ecuador:'S','Perú':'S','México':'N','EE. UU.':'N','Costa Rica':'N','Camerún':'A','C. Marfil':'A',Ghana:'A',Nigeria:'A',Senegal:'A',Togo:'A',Marruecos:'A','Sudáfrica':'A',Egipto:'A','Corea Sur':'X','Japón':'X','Irán':'X',Australia:'O'},cont=c=>CONT[c]||'E';
+const POS={POR:'Portero',DEF:'Defensa',MED:'Centrocampista',DEL:'Delantero'},MAX=5;
+// camiseta y pantalón por país
+const KIT={'España':'c4141f 1d2c63',Francia:'20418f f2f2f2',Brasil:'f7cf17 2450b0',Argentina:'79bfe6 1b1f2b',Inglaterra:'f4f4f6 1c2a55',Italia:'1d5fc0 f4f4f4',Portugal:'a5121f 12633a',Alemania:'f3f3f3 17181a','P. Bajos':'f36f12 f4f4f4','Camerún':'12834a c4141f','C. Marfil':'f58a1c f4f4f4',Suecia:'f8d21c 1f4fa3',Chequia:'cf1f2b f4f4f4',Ucrania:'f9d71c 2a62c0',Uruguay:'6db7e4 17181a',Gales:'c51827 c51827',Bulgaria:'f4f4f4 12804a','Rumanía':'f7d117 f7d117','México':'0f7a48 f4f4f4','Corea Sur':'d21f30 1c2a55','Bélgica':'c41a27 17181a',Serbia:'c01f2e 24407f',Yugoslavia:'2450a8 f4f4f4',Dinamarca:'c8202f f4f4f4',Croacia:'d8232f f4f4f4',Ghana:'f4f4f4 f4f4f4',Nigeria:'13904f 13904f',Senegal:'f4f4f4 f4f4f4',Togo:'f7cf17 12804a',Marruecos:'b81826 12703f','Sudáfrica':'f7cf17 12804a',Egipto:'c4141f f4f4f4','Japón':'20409a f4f4f4','Irán':'f4f4f4 f4f4f4',Colombia:'f9d41b 1f3f94',Paraguay:'cf2030 24408f',Chile:'cc1f2c 24408f','EE. UU.':'f4f4f4 1f3566',Australia:'f7c51c 12663c',Irlanda:'159a56 f4f4f4',Noruega:'c41e2c f4f4f4','Turquía':'cf1624 f4f4f4',Grecia:'2a66c4 2a66c4',Polonia:'f4f4f4 c8202f',Eslovaquia:'2a5ab8 2a5ab8',Eslovenia:'f4f4f4 f4f4f4','Costa Rica':'cc1f2c 24408f',Ecuador:'f9d41b 1f3f94','Perú':'f4f4f4 f4f4f4',Rusia:'c4202c c4202c',URSS:'c4141f f4f4f4','Hungría':'b81d2b f4f4f4'};
+const kit=c=>(KIT[c]||'dddddd 333333').split(' ').map(x=>'#'+x);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11};
+const mixc=(a,b,t)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t))})`};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.replace(/ø/g,'o').replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,23))/864e5)+1};
+let P=[],IX={},ok=false;
+// revisa cada ficha al cargar: una mala no puede salir de reto
+function faults(p){const e=[];if(!p||typeof p.n!=='string'||!p.n)return['nombre'];if(!KIT[p.c])e.push('país');if(!POS[p.p])e.push('posición');if(!(Number.isInteger(p.y)&&p.y>1920&&p.y<2000))e.push('año');if(!(Number.isInteger(p.d)&&p.d>0&&p.d<27))e.push('dorsal');if(!Array.isArray(p.k)||!p.k.length||p.k.length>10||new Set(p.k).size!==p.k.length||p.k.some(c=>typeof c!=='string'||!c))e.push('clubes');return e}
+// el orden del archivo es el calendario: los nuevos se añaden siempre al final
+const target=d=>{let i=((d-1)%P.length+P.length)%P.length;while(P[i].bad)i=(i+1)%P.length;return P[i].n};
+const KEY='tapado1';let S={me:'',games:{},album:{},leagues:[],cur:0,snd:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let day=today(),view='hoy',free=null,sel=0,busy=0,fresh=-1;
+const newFree=()=>{let t;do t=P[Math.floor(Math.random()*P.length)];while(t.bad||t.n===target(day)||free&&t.n===free.t);free={t:t.n,g:[]}};
+const G=()=>view==='libre'?free:{t:target(day),g:S.games[day]||[]};
+const won=(g,t)=>g.includes(t),over=(g,t)=>won(g,t)||g.length>=MAX;
+function compare(a,t){const near=(x,y)=>x===y?'hit':Math.abs(x-y)<=3?'near':'',arr=(x,y)=>x===y?'':x<y?' ↑':' ↓',A=[...a.k,...a.x||[]],T=[...t.k,...t.x||[]],com=A.some(c=>T.includes(c));
+ return[[a.c,a.c===t.c?'hit':cont(a.c)===cont(t.c)?'near':''],[a.y+arr(a.y,t.y),near(a.y,t.y)],[a.d+arr(a.d,t.d),near(a.d,t.d)],[com?'Sí':'No',com?'hit':'']]}
+const mark={hit:'✓',near:'≈','':'✗'},word={hit:'acierto',near:'cerca','':'no'};
+
+/* ---- cartas ---- */
+const IMG={},tinted={},HEAD='"Big Shoulders Display","Arial Narrow",Impact,sans-serif';
+const load=n=>IMG[n]||=fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.blob()}).then(b=>createImageBitmap(b));
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+// pinta la figura con los colores del país
+function figure(p){const k=p.p+p.c;return tinted[k]||=Promise.all([load(p.p.toLowerCase()+'.webp'),load(p.p.toLowerCase()+'-kit.png')]).then(([a,m])=>{const w=a.width,h=a.height,c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0);const M=x.getImageData(0,0,w,h).data;x.clearRect(0,0,w,h);x.drawImage(a,0,0);const D=x.getImageData(0,0,w,h),d=D.data,[s,q]=kit(p.c).map(rgb);
+ for(let i=0;i<d.length;i+=4){const u=M[i]/255,v=M[i+1]/255;if(u+v)for(let j=0;j<3;j++)d[i+j]*=1-u-v+(u*s[j]+v*q[j])/255}x.putImageData(D,0,0);return c})}
+const shade=p=>load(p.p.toLowerCase()+'-sombra.webp');
+function bg(x,W,p,gold,hide){const H=W*1.4,[a,b]=p&&!hide?kit(p.c):['#173526','#0b1f15'];let base=lum(a)>205?(lum(b)>205?'#2b6d8f':b):a;
+ let f=x.createLinearGradient(0,0,W,H);if(gold)[['0','#fff3b0'],['.2','#e8a800'],['.45','#fff0a0'],['.62','#b87900'],['.8','#ffe070'],['1','#a86c00']].forEach(([t,c])=>f.addColorStop(+t,c));else[['0','#ffffff'],['.3','#8b9a92'],['.5','#eef4f0'],['.75','#66746c'],['1','#c8d2cc']].forEach(([t,c])=>f.addColorStop(+t,c));
+ x.fillStyle=f;x.fillRect(0,0,W,H);const m=W*.035;x.save();x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,W*.045);x.clip();
+ let g=x.createRadialGradient(W/2,H*.4,W*.05,W/2,H*.45,H*.62);g.addColorStop(0,mixc(base,'#ffffff',hide||!p?.16:.42));g.addColorStop(.45,mixc(base,'#000000',.1));g.addColorStop(1,mixc(base,'#000000',.78));x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.translate(W/2,H*.42);for(let i=0;i<26;i++){x.rotate(Math.PI/13);x.fillStyle=i%2?'#ffffff12':'#00000014';x.beginPath();x.moveTo(0,0);x.lineTo(-W*.13,-H);x.lineTo(W*.13,-H);x.fill()}
+ x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='alphabetic';x.font=`900 ${W*(p&&!hide?.92:1.1)}px ${HEAD}`;const n=p&&!hide?String(p.d):'?';x.fillStyle=gold?'#ffe58a55':'#ffffff2e';x.fillText(n,W/2,H*.62);x.lineWidth=W*.008;x.strokeStyle=gold?'#fff1b0aa':'#ffffff66';x.strokeText(n,W/2,H*.62);
+ g=x.createLinearGradient(0,H*.6,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W/2,H*.835/.16,0,W/2,H*.835/.16,W*.36);g.addColorStop(0,'#000b');g.addColorStop(1,'#0000');x.save();x.scale(1,.16);x.fillStyle=g;x.fillRect(0,0,W,H/.16);x.restore();x.restore()}
+function fig(x,W,im){const H=W*1.4,h=H*.815,w=h*im.width/im.height;x.save();x.shadowColor='#0009';x.shadowBlur=W*.04;x.shadowOffsetY=W*.015;x.drawImage(im,(W-w)/2,H*.028,w,h);x.restore()}
+function fit(x,t,max,size){do x.font=`900 ${size}px ${HEAD}`;while(x.measureText(t).width>max&&(size*=.95)>6);return size}
+function top(x,W,p,gold,hide){const H=W*1.4,y=H*.815,h=H*.142,l=W*.07;let g=x.createLinearGradient(0,y,0,y+h);if(gold){g.addColorStop(0,'#ffe777');g.addColorStop(1,'#d99a00')}else{g.addColorStop(0,'#ffffff');g.addColorStop(1,'#cfdad3')}
+ x.save();x.shadowColor='#000a';x.shadowBlur=W*.03;x.shadowOffsetY=W*.01;x.fillStyle=g;x.beginPath();x.roundRect(l,y,W-2*l,h,W*.03);x.fill();x.restore();x.fillStyle='#0d1a12';x.textAlign='center';x.textBaseline='middle';
+ const N=p&&!hide?p.n:'¿Quién es?';fit(x,N,W*.79,W*.125);x.fillText(N,W/2,y+h*.38);x.font=`700 ${W*.047}px Barlow,Arial,sans-serif`;x.fillText(p?(hide?POS[p.p]:`${p.c} · ${POS[p.p]} · ${p.y}`):'',W/2,y+h*.79)}
+async function layers(face,p,gold,hide){const im=p?await(hide?shade(p):figure(p)):null,W=660,c=['bg','fig','top'].map(k=>{const e=face.querySelector('.'+k);e.width=W;e.height=W*1.4;return e.getContext('2d')});bg(c[0],W,p,gold,hide);if(im)fig(c[1],W,im);top(c[2],W,p,gold,hide)}
+async function flat(W,p,gold,hide){const im=await(hide?shade(p):figure(p)),c=cv(W,Math.round(W*1.4)),x=c.getContext('2d');x.beginPath();x.roundRect(0,0,W,W*1.4,W*.065);x.clip();bg(x,W,p,gold,hide);fig(x,W,im);top(x,W,p,gold,hide);return c}
+// inclinación con el dedo o el ratón, y balanceo suave en reposo
+function tilt(stage,card){const s={x:0,y:0,tx:0,ty:0,on:0,base:0};const mv=e=>{const r=card.getBoundingClientRect(),q=stage.getBoundingClientRect();s.on=1;s.ty=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/(r.height*.45)))*24;s.tx=-Math.max(-1,Math.min(1,(e.clientY-q.top-q.height/2)/(q.height*.5)))*16};
+ stage.addEventListener('pointermove',mv);stage.addEventListener('pointerdown',mv);for(const e of['pointerleave','pointerup','pointercancel'])stage.addEventListener(e,()=>s.on=0);
+ s.tick=t=>{if(!s.on){s.ty=calm?0:Math.sin(t/1300)*11;s.tx=calm?0:Math.cos(t/1700)*5}s.x+=(s.tx-s.x)*.1;s.y+=(s.ty-s.y)*.1;card.style.setProperty('--rx',s.x.toFixed(2));card.style.setProperty('--ry',(s.y+s.base).toFixed(2));
+  const flipd=Math.round(s.base/180)%2;card.style.setProperty('--h',flipd)};return s}
+const T1=tilt($('stage'),$('card')),T2=tilt($('vstage'),$('vcard'));T2.base=180;
+/* el brillo usa el ángulo; se resta media vuelta en la cara trasera */
+let parts=[];const fx=$('fx'),fc=fx.getContext('2d');let last=0;
+function loop(t){requestAnimationFrame(loop);if(document.hidden)return;if(view==='hoy'||view==='libre')T1.tick(t);if($('view').open)T2.tick(t);
+ for(const[c,s]of[[$('card'),T1],[$('vcard'),T2]])for(const f of c.querySelectorAll('.back')){f.style.setProperty('--ry',s.y.toFixed(2))}
+ const dt=Math.min(40,t-last)/16.700;last=t;if(!parts.length)return;fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<fx.height+30&&p.l>0);for(const p of parts){p.vy+=.22*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.w*dt;p.l-=dt;fc.save();fc.globalAlpha=Math.min(1,p.l/30);fc.translate(p.x,p.y);fc.rotate(p.a);fc.scale(1,Math.cos(p.a*1.7));fc.fillStyle=p.c;fc.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);fc.restore()}if(!parts.length)fc.clearRect(0,0,fx.width,fx.height)}
+requestAnimationFrame(loop);
+function confetti(p,gold){if(calm)return;fx.width=innerWidth;fx.height=innerHeight;const r=$('card').getBoundingClientRect(),cs=gold?['#ffd21f','#fff2a8','#e09a00','#ffffff']:[...kit(p.c),'#ffd21f','#ffffff'];for(let i=0;i<(gold?240:130);i++){const a=Math.random()*6.283,v=5+Math.random()*15;parts.push({x:r.left+r.width/2,y:r.top+r.height*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,a:Math.random()*6,w:(Math.random()-.5)*.3,s:7+Math.random()*9,l:120+Math.random()*120,c:cs[i%cs.length]})}}
+
+/* ---- sonido del estadio, sintetizado ---- */
+let ac,noise;function audio(){if(!S.snd)return null;try{ac||=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!noise){noise=ac.createBuffer(2,ac.sampleRate*3,ac.sampleRate);for(let c=0;c<2;c++){const d=noise.getChannelData(c);let b=0;for(let i=0;i<d.length;i++){b=.96*b+.04*(Math.random()*2-1);d[i]=b*5}}}return ac}catch(e){return null}}
+function crowd(vol,dur,f0,f1){const a=audio();if(!a)return;const t=a.currentTime;for(const[k,q]of[[1,.8],[2.100,1.200],[.5,.7]]){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noise;s.loop=true;s.playbackRate.value=.8+Math.random()*.4;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0*k,t);f.frequency.linearRampToValueAtTime(f1*k,t+dur*.25);f.frequency.linearRampToValueAtTime(f0*k,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol/k**.5,t+dur*.14);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random()*2);s.stop(t+dur)}}
+function beep(f,at,dur,vol,type='triangle'){const a=audio();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur)}
+function whistle(){const a=audio();if(!a)return;for(const[at,d]of[[0,.16],[.24,.5]]){const t=a.currentTime+at,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.frequency.value=2350;l.frequency.value=34;lg.gain.value=110;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.setValueAtTime(.05,t+d-.05);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)}}
+function sndIcon(){$('snd').setAttribute('aria-pressed',!!S.snd);$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>${S.snd?'<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>':'<path d="m17 9 5 6M22 9l-5 6"/>'}</svg>`}
+$('snd').onclick=()=>{S.snd=!S.snd;save();sndIcon();if(S.snd)crowd(.12,1.500,500,800)};sndIcon();
+
+/* ---- partida ---- */
+const win=d=>{const g=S.games[d],n=target(d);if(g&&g.includes(n))S.album[n]=Math.min(S.album[n]||9,g.length)};
+const isGold=(g,t)=>won(g,t)&&g.length<3;let shown='';
+async function setCard(){const{t,g}=G(),p=IX[t],fin=over(g,t),k=t+fin+view;$('card').classList.toggle('gold',fin&&isGold(g,t));if(shown===k)return;shown=k;T1.base=fin?180:0;try{await Promise.all([layers($('card').querySelector('.front'),p,false,true),layers($('card').querySelector('.back'),p,isGold(g,t),false)])}catch(e){}}
+function draw(){
+ for(const v of['hoy','libre','album','liga'])$('n-'+v).setAttribute('aria-current',v===view);
+ $('game').hidden=view==='liga'||view==='album';$('album').hidden=view!=='album';$('liga').hidden=view!=='liga';if(!ok)return;
+ const st=streak();$('streak').hidden=!st;$('streak').textContent=`Racha ${st}`;
+ if(view==='album')return drawAlbum();if(view==='liga')return drawLiga();
+ const{t,g}=G(),p=IX[t],fin=over(g,t),w=won(g,t),fails=g.filter(x=>x!==t).length,left=MAX-g.length;
+ $('ttl').textContent=view==='hoy'?'Reto n.º '+day:'Práctica';$('sub').textContent=fin?(view==='hoy'?'Mañana, otro':''):left===1?'Último intento':`Quedan ${left} intentos`;
+ $('clues').hidden=fin;$('clues').innerHTML=`<span>${POS[p.p]}</span>`+(fails>1?`<span>Nacido en los ${Math.floor(p.y%100/10)*10}</span>`:'<span class="q">Década: tras 2 fallos</span>');
+ $('path').innerHTML=p.k.map((k,i)=>fin||i<fails?`<li>${esc(k)}</li>`:'<li class="q" aria-label="Club oculto">?</li>').join('');
+ $('find').hidden=fin;$('end').hidden=!fin;
+ if(fin){$('etxt').textContent=w?(g.length===1?'¡A la primera!':`¡Lo tienes en ${g.length}!`):`Era ${p.n}`;$('einfo').textContent=(w&&view==='hoy'?`Sumas ${6-g.length} ${g.length===5?'punto':'puntos'} y su carta${g.length<3?' dorada':''} ya está en tu álbum. `:view==='hoy'?'Hoy no sumas puntos. ':'')+`${p.c}, ${POS[p.p].toLowerCase()}, nacido en ${p.y}, dorsal ${p.d}.`;$('tolig').hidden=view!=='hoy';$('again').hidden=view!=='libre'}
+ $('rows').innerHTML=g.map((n,r)=>`<div class="g${r===fresh?' new':''}"><b>${esc(n)}</b><div class="cells">${compare(IX[n],p).map(([x,c],i)=>`<div class="${c}" style="--i:${i}">${esc(x)}<span aria-label="${word[c]}">${mark[c]}</span></div>`).join('')}</div></div>`).join('')+(fin?'':'<div class="cells empty" style="margin-top:12px"><div></div><div></div><div></div><div></div></div>');fresh=-1;if(!busy)setCard()}
+function streak(){let n=0,d=day;if(!S.games[d]||!over(S.games[d],target(d)))d--;while(S.games[d]&&won(S.games[d],target(d))){n++;d--}return n}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function finale(){const{t,g}=G(),p=IX[t],w=won(g,t),au=isGold(g,t);busy=1;const v=view;
+ // primero se leen las casillas; luego gira la carta
+ $('find').hidden=true;$('rows').lastElementChild?.classList.contains('empty')&&$('rows').lastElementChild.remove();await Promise.all([layers($('card').querySelector('.back'),p,au,false).catch(()=>{}),wait(calm?0:1000)]);
+ $('stage').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});await wait(calm?0:300);$('card').classList.toggle('gold',au);if(w){whistle();setTimeout(()=>crowd(au?.5:.34,au?5:3.800,420,1050),350)}else crowd(.16,2.600,420,260);
+ const to=w?(au?900:540):180,dur=calm?0:w?(au?2100:1600):1100,t0=performance.now();
+ await new Promise(r=>{const f=()=>{const k=dur?Math.min(1,(performance.now()-t0)/dur):1,e=1-(1-k)**3.200;T1.base=to*e;k<1?requestAnimationFrame(f):r()};f()});
+ T1.base=180;if(w)confetti(p,au);try{navigator.vibrate?.(w?[40,40,90]:30)}catch(e){}busy=0;shown=t+true+v;draw()}
+const found=()=>{const q=norm($('q').value.trim());if(!q)return[];const g=G().g;return P.filter(p=>!g.includes(p.n)&&norm(p.n).includes(q)).sort((a,b)=>(norm(b.n).split(' ').some(w=>w.startsWith(q)))-(norm(a.n).split(' ').some(w=>w.startsWith(q)))||a.n.localeCompare(b.n)).slice(0,6)};
+function opts(){if(!ok)return;const f=found(),q=$('q').value.trim();sel=Math.min(sel,Math.max(0,f.length-1));$('opts').hidden=!q;$('opts').innerHTML=f.length?f.map((p,k)=>`<button type="button" data-n="${esc(p.n)}" class="${k===sel?'on':''}">${esc(p.n)}</button>`).join(''):'<p style="padding:14px">No está en la lista. Prueba con otro retirado.</p>'}
+function guess(n){if(busy)return;if(view==='hoy'&&day!==today()){day=today();$('q').value='';opts();draw();return}
+ const x=G();if(over(x.g,x.t)||x.g.includes(n)||!IX[n])return;if(view==='hoy'){S.games[day]=[...x.g,n];win(day);save()}else free.g.push(n);
+ $('q').value='';sel=0;opts();const y=G(),end=over(y.g,y.t);fresh=y.g.length-1;if(end)busy=1;const c=compare(IX[n],IX[y.t]);c.forEach(([,r],i)=>beep(r==='hit'?660:r==='near'?440:220,i*.16+.05,.16,.07));
+ if(end){drawRows(y);finale()}else{draw();if(n!==y.t)crowd(.05,.9,380,300)}}
+function drawRows(y){const p=IX[y.t],n=y.g[y.g.length-1];$('rows').lastElementChild?.remove();$('rows').insertAdjacentHTML('beforeend',`<div class="g new"><b>${esc(n)}</b><div class="cells">${compare(IX[n],p).map(([x,c],i)=>`<div class="${c}" style="--i:${i}">${esc(x)}<span aria-label="${word[c]}">${mark[c]}</span></div>`).join('')}</div></div>`);$('sub').textContent='';fresh=-1}
+$('q').oninput=()=>{sel=0;opts()};
+$('q').onkeydown=e=>{const f=found();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(f.length)sel=(sel+(e.key==='ArrowDown'?1:f.length-1))%f.length;opts()}else if(e.key==='Enter'&&f.length){e.preventDefault();guess(f[sel].n)}else if(e.key==='Escape'){$('q').value='';opts()}};
+$('opts').onclick=e=>{const b=e.target.closest('[data-n]');if(b)guess(b.dataset.n)};
+$('again').onclick=()=>{if(busy)return;newFree();draw()};
+for(const v of['hoy','libre','album','liga'])$('n-'+v).onclick=()=>{if(busy)return;view=v;if(v==='libre'&&!free&&ok)newFree();$('q').value='';opts();draw();scrollTo(0,0)};
+
+/* ---- álbum ---- */
+function drawAlbum(){const n=P.filter(p=>S.album[p.n]).length;$('acount').textContent=`Tu álbum: ${n} de ${P.length}`;$('abar').style.width=n/P.length*100+'%';
+ $('pages').innerHTML=[['POR','Porteros'],['DEF','Defensas'],['MED','Centrocampistas'],['DEL','Delanteros']].map(([k,t])=>{const l=P.filter(p=>p.p===k),h=l.filter(p=>S.album[p.n]);return`<div class="glass"><h3>${t}, ${h.length} de ${l.length}</h3><div class="st">${h.map(p=>`<button data-c="${esc(p.n)}" aria-label="Ver la carta de ${esc(p.n)}"></button>`).join('')}${'<div aria-hidden="true">?</div>'.repeat(l.length-h.length)}</div></div>`}).join('');
+ for(const b of $('pages').querySelectorAll('[data-c]')){const p=IX[b.dataset.c];flat(240,p,S.album[p.n]<3,false).then(c=>b.replaceChildren(c)).catch(()=>{b.textContent=p.n})}}
+let vp=null;$('pages').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;vp=IX[b.dataset.c];const au=S.album[vp.n]<3;$('vcard').classList.toggle('gold',au);await layers($('vcard').querySelector('.back'),vp,au,false).catch(()=>{});$('view').showModal()};
+$('vclose').onclick=()=>$('view').close();$('vshare').onclick=()=>{$('view').close();const hoy=vp.n===target(day);openShare({p:vp,gold:S.album[vp.n]<3,g:hoy?S.games[day]:null,hide:hoy,d:hoy?day:0})};
+
+/* ---- compartir ---- */
+const sq={hit:'🟩',near:'🟨','':'⬛'},col={hit:'#189a4c',near:'#ffc21a','':'#3b4a42'};let sh=null,blob=null,dl=null;const own=!window.claude&&window.top===window.self;
+window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+async function story(s){await Promise.all(['900 80px "Big Shoulders Display"','700 40px Barlow'].map(f=>document.fonts.load(f).catch(()=>{})));const W=1080,H=1920,c=cv(W,H),x=c.getContext('2d'),b=await load('estadio-movil.webp');x.drawImage(b,0,0,W,H);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0006');g.addColorStop(.35,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=30;x.font=`900 150px ${HEAD}`;x.fillText('El Tapado',W/2,235);x.font='700 46px Barlow,Arial';x.fillText(s.d?`Reto n.º ${s.d}`:'Mi carta',W/2,305);x.shadowBlur=0;
+ const k=await flat(760,s.p,s.gold&&!s.hide,s.hide);x.save();x.translate(W/2,885);x.rotate(-.035);x.shadowColor=s.gold?'#ffc400':'#000';x.shadowBlur=s.gold?90:70;x.shadowOffsetY=s.gold?0:30;x.drawImage(k,-380,-532);x.restore();
+ let y=1520;if(s.g){const n=s.g.length,z=n>4?46:54;s.g.forEach((q,r)=>compare(IX[q],s.p).forEach(([,e],i)=>{x.fillStyle=col[e];x.beginPath();x.roundRect(W/2-2*(z*1.900+10)+i*(z*1.900+10)+5,y+r*(z+10)-30,z*1.900,z,10);x.fill()}));y+=n*(z+10)+50}else y+=60;
+ x.fillStyle='#ffd21f';const E=s.g?(won(s.g,s.p.n)?`Lo he sacado en ${s.g.length}. ¿Y tú?`:'Se me ha escapado. ¿Y tú?'):'¿La tienes en tu álbum?';fit(x,E,920,92);x.fillText(E,W/2,Math.min(y+20,1875));return new Promise(r=>c.toBlob(r,'image/png'))}
+const url=()=>own&&location.protocol==='https:'?location.href.split(/[?#]/)[0]:'';
+const stext=s=>(s.g?`El Tapado, reto n.º ${s.d}: ${won(s.g,s.p.n)?s.g.length:'X'}/5\n${s.g.map(n=>compare(IX[n],s.p).map(c=>sq[c[1]]).join('')).join('\n')}\n¿Lo sacas tú?`:s.hide?'Tengo una carta nueva en El Tapado. ¿Adivinas de quién es?':`Tengo la carta${s.gold?' dorada':''} de ${s.p.n} en El Tapado.`)+(url()?'\n'+url():'');
+async function paint(){$('smsg').textContent='';const s=sh;blob=null;$('wa').href='https://wa.me/?text='+encodeURIComponent(stext(s));try{const b=await story(s);if(s!==sh)return;blob=b;if($('prev').src)URL.revokeObjectURL($('prev').src);$('prev').src=URL.createObjectURL(b);$('native').hidden=!canShare();$('save').hidden=!dl&&!own;if(!canShare())$('smsg').textContent=(dl||own?'Guarda la imagen':'Mantén pulsada la imagen para guardarla')+' y súbela a Stories o mándala por WhatsApp o Instagram.'}catch(e){$('smsg').textContent='No he podido crear la imagen. Cierra y vuelve a probar.'}}
+const file=()=>new File([blob],'el-tapado.png',{type:'image/png'});
+// el menú del móvil solo aparece si el navegador deja compartir archivos en esta página
+const canShare=()=>{try{const pol=document.permissionsPolicy||document.featurePolicy;return!!blob&&!!navigator.canShare&&!(window.claude&&self!==window.top)&&(own||!pol||pol.allowsFeature('web-share'))&&navigator.canShare({files:[file()]})}catch(e){return false}};
+function openShare(s){sh=s;$('hide').checked=s.hide;$('dlg').showModal();paint()}
+$('hide').onchange=()=>{sh={...sh,hide:$('hide').checked};paint()};$('dclose').onclick=()=>$('dlg').close();
+$('native').onclick=async()=>{try{await navigator.share({files:[file()],text:stext(sh)})}catch(e){if(e.name!=='AbortError')$('smsg').textContent='Aquí no se puede abrir el menú. Mantén pulsada la imagen para guardarla.'}};
+$('save').onclick=async()=>{if(!blob)return;if(own){const a=document.createElement('a');a.href=$('prev').src;a.download='el-tapado.png';a.click();$('smsg').textContent='Listo. Ya puedes subirla a Stories o mandarla.';return}if(!dl)return;try{await dl.save({filename:'el-tapado.png',data:blob});$('smsg').textContent='Listo. Ya puedes subirla a Stories o mandarla.'}catch(e){$('smsg').textContent='No se ha guardado. Mantén pulsada la imagen para guardarla.'}};
+$('sharecard').onclick=()=>{if(busy)return;const{t,g}=G();openShare({p:IX[t],gold:isGold(g,t),g:view==='hoy'?g:null,d:view==='hoy'?day:0,hide:view==='hoy'})};
+
+/* ---- ligas. código: [nombre|día|intentos|control]; el control evita errores al copiar, no trampas ---- */
+const clean=s=>s.replace(/[|\[\]\n]/g,'').trim().slice(0,18);
+const chk=s=>{let h=7;for(const c of s)h=(h*31+c.codePointAt(0))%46656;return h.toString(36).padStart(3,'0')};
+const code=(n,d,r)=>{const b=`${n}|${d}|${r}`;return`[${b}|${chk(b)}]`};
+const result=d=>{const g=S.games[d],t=target(d);return g&&over(g,t)?(won(g,t)?g.length:'X'):null};
+const text=()=>{const g=S.games[day],t=IX[target(day)];return`El Tapado n.º ${day}: ${result(day)}/5\n${g.map(n=>compare(IX[n],t).map(c=>sq[c[1]]).join('')).join('\n')}\n${code(S.me,day,result(day))}`};
+$('me').value=S.me;$('me').oninput=()=>{S.me=clean($('me').value);save();$('cmsg').textContent='';$('ctext').hidden=true};
+$('copy').onclick=async()=>{if(!S.me){$('cmsg').textContent='Pon tu nombre para que la liga sepa quién eres.';$('me').focus();return}try{await navigator.clipboard.writeText(text());$('cmsg').textContent='Copiado. Pégalo en el grupo.'}catch(e){$('ctext').value=text();$('ctext').hidden=false;$('ctext').select();$('cmsg').textContent='Copia este texto a mano:'}};
+const pts=r=>r==='X'?0:6-r;
+function drawLiga(){const L=S.leagues,l=L[S.cur];$('tabs').innerHTML=L.map((x,i)=>`<button class="alt" data-l="${i}" aria-pressed="${i===S.cur}">${esc(x.name)}</button>`).join('');$('addbox').hidden=!l;
+ if(!l){$('table').innerHTML='<h3>Todavía no tienes ninguna liga</h3><p style="margin-top:6px">Crea la primera con el nombre de vuestro grupo.</p>';return}
+ const wd=((day+1)%7+7)%7,mon=day-wd,all={};for(const[k,r]of Object.entries(l.res)){const i=k.lastIndexOf('|'),n=k.slice(0,i),d=+k.slice(i+1);if(!S.me||norm(n)!==norm(S.me))(all[n]??={})[d]=r}
+ const mine={};for(let d=mon;d<=day;d++){const r=result(d);if(r!==null)mine[d]=r}all[S.me||'Tú']=mine;
+ const T=Object.entries(all).map(([n,r])=>{const w=[...Array(7)].map((_,i)=>r[mon+i]);return{n,w,s:w.reduce((a,x)=>a+(x==null?0:pts(x)),0)}}).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));
+ $('table').innerHTML=`<h3>${esc(l.name)}, esta semana</h3>${l.bet?`<p>El último paga: ${esc(l.bet)}</p>`:''}`+T.map(x=>{const r=1+T.filter(y=>y.s>x.s).length;return`<div class="pos${r===1&&x.s?' first':''}"><span class="num">${r}</span><div><b>${esc(x.n)}</b><div class="days">${x.w.map((r,i)=>`<span class="${r==null?'':pts(r)?'p':'z'}" aria-label="${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][i]}: ${r==null?'sin jugar':pts(r)+' puntos'}">${r==null?'LMXJVSD'[i]:pts(r)}</span>`).join('')}</div></div><span class="num">${x.s}</span></div>`}).join('')}
+let arm=0;const disarm=()=>{arm=0;$('del').textContent='Borrar liga'};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.cur=+b.dataset.l;disarm();$('amsg').textContent='';save();draw()}};
+$('mk').onclick=()=>{const n=$('lname').value.trim();if(!n){$('lname').focus();return}S.leagues.push({name:n,bet:$('lbet').value.trim(),res:{}});S.cur=S.leagues.length-1;$('lname').value=$('lbet').value='';save();draw()};
+$('add').onclick=()=>{const l=S.leagues[S.cur];let n=0,bad=0,dup=0;for(const m of $('paste').value.matchAll(/\[([^|\]\n]{1,18})\|(\d{1,5})\|([1-5X])\|([0-9a-z]{3})\]/g)){const d=+m[2],k=m[1]+'|'+d;if(chk(`${m[1]}|${m[2]}|${m[3]}`)!==m[4]||d>today()+1)bad++;else if(k in l.res)dup++;else{l.res[k]=m[3]==='X'?'X':+m[3];n++}}
+ $('amsg').textContent=n||dup||bad?`Añadidos: ${n}.`+(dup?` Ya estaban: ${dup}.`:'')+(bad?` Con el código mal copiado: ${bad}.`:''):'No encuentro resultados. Pega el mensaje entero, con la última línea entre corchetes.';if(n)$('paste').value='';save();draw()};
+$('del').onclick=()=>{if(!arm){arm=1;$('del').textContent='¿Seguro? Pulsa otra vez';return}disarm();S.leagues.splice(S.cur,1);S.cur=0;save();draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ok&&!busy&&day!==today()){day=today();draw()}});
+
+const F=['q','paste','lname','lbet'],hot=window.claude?.hot;let kept=null;hot?.snapshot(()=>({view,free,f:F.map(i=>$(i).value)}));
+async function boot(){$('ttl').textContent='Cargando…';$('sub').textContent='';try{const r=await fetch('jugadores.json');if(!r.ok)throw Error(r.status);const L=await r.json();const seen=new Set();for(const p of L){const e=faults(p);if(p&&seen.has(p.n))e.push('repetido');if(p)seen.add(p.n);if(e.length){p.bad=1;console.error('Ficha con fallos:',p.n,e.join(', '))}}P=L;const good=P.filter(p=>!p.bad);if(!good.length)throw Error('vacío');IX=Object.fromEntries(good.map(p=>[p.n,p]))}
+ catch(e){$('ttl').textContent='No cargan los jugadores';$('sub').innerHTML='<button id="retry">Reintentar</button>';$('retry').onclick=boot;return}
+ // partidas de la versión anterior: guardaban números de orden
+ for(const d in S.games)S.games[d]=S.games[d].map(x=>typeof x==='number'?OLD[x]:x).filter(n=>IX[n]);for(const d in S.games)win(+d);ok=true;save();
+ if(kept?.view){view=kept.view;free=kept.free&&IX[kept.free.t]?kept.free:null;F.forEach((i,k)=>$(i).value=kept.f?.[k]||'')}if(view==='libre'&&!free)newFree();draw();document.fonts.ready.then(()=>{shown='';draw()})}
+const start=d=>{kept=d;boot()};if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+<script>
+{
+// instalación y modo sin conexión: solo en la web propia
+const $=i=>document.getElementById(i),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+let ask=null,no=0;try{no=localStorage.getItem('tapado-no')}catch(e){}
+const show=(t,b)=>{if(app||no)return;$('itxt').textContent=t;$('ibtn').hidden=!b;$('inst').hidden=false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show('Instala El Tapado y juega a pantalla completa, incluso sin conexión.',1)});
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+if(/iPhone|iPad/.test(navigator.userAgent))show('Para instalarla: abre esta página en Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».',0);
+$('ibtn').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
+$('ino').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('tapado-no',1)}catch(e){}};
+}
+</script>
+</body>
+</html>
